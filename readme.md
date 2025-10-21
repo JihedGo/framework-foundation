@@ -73,3 +73,25 @@ ini_get function returns a specific configuration setting.
 ini_set() : gives us the option to override the current PHP configuration settings.
 
 you may be wondering , what are the difference between using the ini_set over directly configuring the official configuration file? modification applied to the configuration file apply to all PHP scripts , whereas the ini_set function only affects the current script.
+
+## Application class
+
+Frameworks provide generic tools for solving common problems ( Router, Validation, Database, Template engine , Container ).
+
+The framework should to be modular.If a developer wants to use routing without the other tools , they should be able to do so.Not every project is going to need a complete suite of tools , but what if a developer does need to use every tool ? in that case , they would have to configure a framework's tools to work alongside each other.that's not ideal.
+
+A better solution would be to provide an additional class for managing the framework's tools.Rather than requiring developers to initialize each tool, the application class can handle most of the work.
+
+You can think of the application class as the glue for other tools related to the framework.
+
+Typically , there are two types of files you'll have in a project.firstly , you'll have files containing code related to your application.secondly , there are files for configuring the server.
+
+Ideally , these files should be separate from one another.
+
+The purpose of the source directory is to contain code related to our application's logic.
+
+Files for configuring the server should not be placed inside this directory.
+
+In most cases, framework would not be bundled in the same directory as the application.Typically , they're shipped as packages that can be installed with a project.However , to save time , we're going to bundle the code under a single project.To keep things organized , we're going to separate our application code and framework code into separate directories.
+
+It's standard practice for the folder names to reflect the namespace of the classes.
