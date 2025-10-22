@@ -41,8 +41,7 @@ The file we're interested in has a comment above it saying virtual hosts. ( `con
 
 hosts
 
-`# XAMP virtual hosts
-127.0.0.1 phpiggy.local`
+`# XAMP virtual hosts 127.0.0.1 phpiggy.local`
 
 ## Configuring PHP
 
@@ -95,3 +94,20 @@ Files for configuring the server should not be placed inside this directory.
 In most cases, framework would not be bundled in the same directory as the application.Typically , they're shipped as packages that can be installed with a project.However , to save time , we're going to bundle the code under a single project.To keep things organized , we're going to separate our application code and framework code into separate directories.
 
 It's standard practice for the folder names to reflect the namespace of the classes.
+
+## Bootstrapping an Application
+
+We have a class called Application for preparing the framework's tools.
+
+Since it's a class, we must create an instance of this class.
+
+* The most logical location to perform this action is from within the **public/index.php file**.
+* The file responsible for  handling all requests is the public/index.php file.
+
+for each page in our application , we must duplicate the code for instantiating the app class.
+
+Rather than duplicating code, let's outsource this logic into a separate file.The index file responsible for initializing the application.It should not be responsible for configuring our framework or preparing other files.The index file shouldn't have to worry about loading files.
+
+* We should outsource this logic to a different file.
+* bootstrap.php ; we're creating this file from within the application folder because the code we're about to write will be specific to our application. the word bootstrap is a term to describe a piece of code responsible for loading other files and configuring the project.
+* we are not calling the run() ; the reason is simple; the job of this file is to load and configure the files necessary for our application.Starting the application should be the job of our files in the public directory.
