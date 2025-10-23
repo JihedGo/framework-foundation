@@ -111,3 +111,76 @@ Rather than duplicating code, let's outsource this logic into a separate file.Th
 * We should outsource this logic to a different file.
 * bootstrap.php ; we're creating this file from within the application folder because the code we're about to write will be specific to our application. the word bootstrap is a term to describe a piece of code responsible for loading other files and configuring the project.
 * we are not calling the run() ; the reason is simple; the job of this file is to load and configure the files necessary for our application.Starting the application should be the job of our files in the public directory.
+
+Command Line
+
+Autoloading is a feature for automatically including classes in our project whenever a class is referenced.
+
+This process can be performed without additional tooling.
+
+The purpose of command line is to use a tool called Composer.It will use to help us with autoloading code.
+
+PHP is flexible language , we have a lot of liberty with formatting code.
+
+take the following code snippet:
+
+```php
+if(true){
+}
+if(true)
+{
+}
+```
+
+there are two conditional statements:
+
+* The first conditional statement has the opening curly bracket on the first line, whereas
+* The second has it on a different line.
+  Both formatting are valid.this flexibility can potentially cause issues.
+  If you're working on a codebase with other developers, inconsistent formatting can lead to reading issues.we're only touching the tip of the iceberg.Designing classes is another concern when collaborating on projects.
+
+a group of developers have decided to create standards for other developers to follow in their projects.
+
+By standardizing how code is written and formatted , projects become more consistent.these standards are highly popular.
+
+PSR is stands for PHP Standards Recommendations.If you're working on a large projects, you're likely to adopt multiple standards.
+
+PHP-FIG team has created a standard for autoloading classes is the PSR-4.Writing the code to follow this standard takes time.Luckily , we don't have to , Composer automatically support autoloading.best of all , it adheres to the PSR-4 standard.
+
+Composer is one of the most popular tools for managing dependencies.
+
+What is a dependency?
+
+imagine we had two files called `index.php` and `utility.php`
+
+```php
+// index
+include 'utility.php';
+foo();
+// utility.php
+function foo(){
+   echo "hello world";
+}
+```
+
+without including the utility file, our script wouldn't work.we can consider the utility file a dependency.
+
+* A dependency is a piece of additional code that is relied on by another program.therefore, we have a dependency on our hands.Dependencies are common in most applications.
+* Composer is a dependency manager for PHP.It's capable of downloading a package along with its dependencies.
+
+## Generating Autoload files
+
+`composer.json`
+
+```json
+ "autoload": {
+        "psr-4": {
+            "Framework\\":"src/Framework",
+            "App\\":"src/App"
+	}
+    }
+```
+
+`composer dump-autoload`
+
+composer creates a vendor directory for storing files generated.
