@@ -186,9 +186,3 @@ without including the utility file, our script wouldn't work.we can consider the
 composer creates a vendor directory for storing files generated.
 
 A sugar function is a function for simplifying a few steps of code.typically , sugar functions are less than five lines of code.
-
-## Creating a Router Class
-
-A router class is responsible for registering and dispatching routes.
-
-Router class should be separated class because we want our tools to be standalone.
