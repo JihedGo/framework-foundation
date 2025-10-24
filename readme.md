@@ -184,3 +184,5 @@ without including the utility file, our script wouldn't work.we can consider the
 `composer dump-autoload`
 
 composer creates a vendor directory for storing files generated.
+
+A sugar function is a function for simplifying a few steps of code.typically , sugar functions are less than five lines of code.
