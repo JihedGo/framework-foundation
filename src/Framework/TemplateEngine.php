@@ -6,8 +6,5 @@ namespace Framework;
 
 class TemplateEngine
 {
-    protected string $templateDir;
-
-
-    public function render(string $template, array $data = []): string {}
+    public function __construct(private string $basePath) {}
 }
