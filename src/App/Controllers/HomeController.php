@@ -16,7 +16,7 @@ class HomeController
     }
     public function home()
     {
-        dd($this->view);
-        echo "home page";
+        $secret = 'This is a secret message.';
+        $this->view->render('index.php');
     }
 }
