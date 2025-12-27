@@ -16,7 +16,6 @@ class HomeController
     }
     public function home()
     {
-        $secret = 'This is a secret message.';
-        $this->view->render('index.php');
+        $this->view->render('index.php', ['title' => 'Home Page']);
     }
 }
