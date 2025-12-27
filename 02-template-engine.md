@@ -38,3 +38,17 @@ This causes the templates to render on the browser.That may be fine for some sit
   * Before we can use output buffers, let's verify this feature is enabled.PHP is a modular language.This sets it apart from a language like Javascript.We can enable or disable features from the language.
   * Output buffering is a feature that can be disabled.A majority of host providers enable this feature.Output buffering is considered part of the core language.However , you may encounter a hosting provider disabling this feature.
   * The best solution to enable this feature is to modify PHP's configuration files.Unfortunately, modifying configuration files is not always guaranted to work.Ultimately , host providers have the power to disable a feature altogether.Regardless , let's learn how to enable or disable output buffering.
+
+**Escaping Data**
+
+Security is absolutely crucial for any application.One of the biggest issues with templating engine is rendering data.We're able to inject data into our templates.However , what if the data is untrusted? It's possible for malicious data to slip through the cracks.When this scenario happens, this data gets exposed to your users.
+
+What is escaping ?
+
+Escaping is the process converting a character into a different character for security.
+
+What if our data contains angle brackets? If we attempts to display data as is, It's possible for a browser to interpret angle brackets as an HTML tag, thus breaking our page.If we allow users to inject HTML into our pages, we leave ourselves vulnerable to an attack known as XSS.
+
+XSS is short for cross-site scripting.It's when malicious code is inserted into a template.Hackers can insert scripts to steal users'login information or force them to perform actions without their permission.
+
+Ideally , specific characters should be converted into HTML entities before displying them.It adds a layer of security as data may contain malicous HTML.
