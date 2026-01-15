@@ -52,3 +52,14 @@ What if our data contains angle brackets? If we attempts to display data as is, 
 XSS is short for cross-site scripting.It's when malicious code is inserted into a template.Hackers can insert scripts to steal users'login information or force them to perform actions without their permission.
 
 Ideally , specific characters should be converted into HTML entities before displying them.It adds a layer of security as data may contain malicous HTML.
+
+**Autoloading functions**
+
+if we look at the bootstrap file , the file has two routes.It is not a big deal , but it can become a problem in the future , as our project grows.More routes will be registered in our app.as a result , our files can quickly become cluttered.
+
+I think it would be a good idea to outsource the logic for registering routes in a separate file.
+
+We can use a static class to contain this logic. an alternative solution is to use a function.
+
+* Functions can be auto-loaded into files similar to classes.However , there isn't a standard available for functions.Developers must  manually auto-load files with functions.
+* We can manually tell composer to load the function file.
