@@ -1,0 +1,43 @@
+In HomeController.php
+
+```php
+class HomeController
+{
+    private TemplateEngine $view;
+    public function __construct()
+    {
+        $this->view = new TemplateEngine(Paths::VIEW_PATH);
+    }
+    public function home()
+    {
+        echo $this->view->render('index.php', ['title' => 'Home Page']);
+    }
+}
+```
+
+Inside this class , we're instantiating the TemplateEngine class , This solution works , but it's not ideal.The HomeController class is not the only class that's going to render a page.Our application may have dozens of pages , which means multiple controllers.
+
+**The problem:**
+
+The class for rendering HTML must be accessible to all controllers.
+
+Should the controller be responsible for creating an instance of the template engine class? the answer is NO.
+
+**The Solution:** create a system to expose this class for the controllers.
+
+A better solution would be *to pass on an instance* to **our controller**.the solution becomes clear.A system should be available for exposing this class to any controller that needs to render HTML.This type of system is referred to as **dependency injection.**
+
+dependency is a design pattern for creating objects. , it's not specific for PHP.
+
+**What is dependency injection ?**
+
+A system that does two things; create instances and pass them on to our classes.
+
+*ANALOGY*
+
+* One day , you might want to go fishing , before heading out to the lake , you will need some *equipement* , you will need a boat , fishing  rod , and some bait.we would need to take the time to do research , buy the equipement , and catch some bait.It's a lot of work we need to do more things before going to fishing,* **this is life without dependency injection.***
+* On the other hand , we can ***rent* **this equipement from a local shop.It's a hassle -free experience.we can go fishing right away.after we're done fishing , other people can use the same equipement.
+* It's not our responsability to obtain the equipement.we simply ask for it , and we're good to go, this is life with dependency injection.
+* we can apply analogy to programming world, whenever you writing code you will need dependency, typically dependencies are defined* **as classes*** where if we need an instance in PHP , we must constantly create new objects in our classes by writing the new keyword.If the object we're creating has some configuration options, we would need to add them in.Rather than creating instances in our controllers , **we can leverage dependency injection to automate this process.**
+
+Technically, we don't have to use DI, global variable are another options, However , global variables are considered dangerous since they can be modified anywhere in our scripts.Variables are not guaranteed to store the same value throughout the lifetime of a program.
