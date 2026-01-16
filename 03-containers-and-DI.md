@@ -41,3 +41,7 @@ A system that does two things; create instances and pass them on to our classes.
 * we can apply analogy to programming world, whenever you writing code you will need dependency, typically dependencies are defined* **as classes*** where if we need an instance in PHP , we must constantly create new objects in our classes by writing the new keyword.If the object we're creating has some configuration options, we would need to add them in.Rather than creating instances in our controllers , **we can leverage dependency injection to automate this process.**
 
 Technically, we don't have to use DI, global variable are another options, However , global variables are considered dangerous since they can be modified anywhere in our scripts.Variables are not guaranteed to store the same value throughout the lifetime of a program.
+
+**What is a container?**
+
+A container is an object containing instructions for creating instances of classes.That doesn't mean each class should have an instance readily available.Creating an instance out of a class consumes memory on our machine; To BE efficient , classes should only  be instantiated when they're needed.Luckily , that's the beauty of using a container.The container is smart enough to create instances as they're needed.
