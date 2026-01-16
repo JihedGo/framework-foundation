@@ -8,10 +8,15 @@ class App
 {
     private Router $router;
     private Container $container;
-    public function __construct()
-    {
+    public function __construct(
+        string $containerDefinitionsPath = null
+    ) {
         $this->router = new Router();
         $this->container = new Container();
+        if ($containerDefinitionsPath) {
+            $definitions = include $containerDefinitionsPath;
+            $this->container->addDefinitions($definitions);
+        }
     }
     public function run()
     {

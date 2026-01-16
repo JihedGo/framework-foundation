@@ -45,3 +45,7 @@ Technically, we don't have to use DI, global variable are another options, Howev
 **What is a container?**
 
 A container is an object containing instructions for creating instances of classes.That doesn't mean each class should have an instance readily available.Creating an instance out of a class consumes memory on our machine; To BE efficient , classes should only  be instantiated when they're needed.Luckily , that's the beauty of using a container.The container is smart enough to create instances as they're needed.
+
+The job of the container is to store a list of instructions for creating instances.in the programming world, these instructions are referred  to as definitions.
+
+Providing a list of definitions is the job of the application.
