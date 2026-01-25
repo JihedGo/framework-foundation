@@ -49,3 +49,9 @@ A container is an object containing instructions for creating instances of class
 The job of the container is to store a list of instructions for creating instances.in the programming world, these instructions are referred  to as definitions.
 
 Providing a list of definitions is the job of the application.
+
+**Factory Design Pattern**
+
+the job of the container is to create instances of classes that can be made available to other classes. in our definitions , we must provide instructions for creating a class.The question is, how do we provide instructions for creating an instance?
+
+=> We do so with a function; the idea of creating an instance from a function is known as the factory design pattern, but why would we use a function to create an instance ? Wouldn't it be easier to create the instance and add it as the definition ? Truthfully, functions add another layer of complexity , but there's a good reason for that.Not every class immediately needs to be instantiated.every page in your application is different , therefore, it's possible for pages to have different dependencies.if an instance of the class is unnecessary , there isn't a reason for instance to exist. Instances of classes require memory on your server. By using functions , we can create instances at any moment by calling the function. Code inside functions aren't executed until the function is called.That's beneficial for our container , it doesn't need to store an instance, instead , we can write a factory function that will be executed by the container when an instance of a class is requested.
