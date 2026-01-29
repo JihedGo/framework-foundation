@@ -9,11 +9,7 @@ use Framework\TemplateEngine;
 
 class HomeController
 {
-    private TemplateEngine $view;
-    public function __construct()
-    {
-        $this->view = new TemplateEngine(Paths::VIEW_PATH);
-    }
+    public function __construct(private TemplateEngine $view) {}
     public function home()
     {
         echo $this->view->render('index.php', ['title' => 'Home Page']);

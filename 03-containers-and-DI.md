@@ -55,3 +55,17 @@ Providing a list of definitions is the job of the application.
 the job of the container is to create instances of classes that can be made available to other classes. in our definitions , we must provide instructions for creating a class.The question is, how do we provide instructions for creating an instance?
 
 => We do so with a function; the idea of creating an instance from a function is known as the factory design pattern, but why would we use a function to create an instance ? Wouldn't it be easier to create the instance and add it as the definition ? Truthfully, functions add another layer of complexity , but there's a good reason for that.Not every class immediately needs to be instantiated.every page in your application is different , therefore, it's possible for pages to have different dependencies.if an instance of the class is unnecessary , there isn't a reason for instance to exist. Instances of classes require memory on your server. By using functions , we can create instances at any moment by calling the function. Code inside functions aren't executed until the function is called.That's beneficial for our container , it doesn't need to store an instance, instead , we can write a factory function that will be executed by the container when an instance of a class is requested.
+
+**Reflective programming**
+
+the overall goal is to create an instance of the TemplateEngine class.After doing so , we must provide this instance to the HomeController class.We've provided the instructions for generating this class from within the container.As we know , the router is responsible for instantiating the controller.Therefore , during the process , we can use this opportunity to pass on the instances from the container to the controller.
+
+- What dependencies does a class need?
+  - in our case , we know that the HomeController needs an instance of the TemplateEngine class, However , not every controller is going to need an instance of this class.
+    Sometimes , you may want to redirect visitors.Other times , you may want to handle file uploads.These types of actions are performed from within the controllers.In those cases , a TemplateEngine isn't necessary.To resolve this dilemma , we must be able to peek inside a class to know what it wants, However all we have the className.
+    - This is where reflective programming can save the day.Let's imagine you were looking at yourself in the mirror.Mirrors provide a reflection of yourself.Being able to see a reflection of yourself allows you to put on makeup , shave your facial hair, or check you clothing.You can perform specific actions by being able to see yourself in the mirror.This analogy can be applied to programming.
+    - Reflective programming is the ability for a program to look at itself.It's not a feature specific to PHP.Dozens of programming languages have this type of feature, but why ? Why would a program need to look at itself ? It's for the exact problem we're facing. Our container doesn't know what dependencies are required by the controller , therefore , it'll have to take a peek inside the class to understand what it wants.that's possible with reflective programming.
+
+Validating classes
+
+validate the class, which can sound strange.why should we validate ? keep in mind , not all classes are the same what if we have an abstract class ? as we know , abstract classes can't be instantiated , therefore , we shouldn't bother preparing dependencies.

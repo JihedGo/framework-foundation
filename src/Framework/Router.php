@@ -1,38 +1,39 @@
-<?php 
+<?php
 
 namespace Framework;
 
-class Router 
+class Router
 {
     private array $routes;
-    public function add(string $method, string $path, array $controller){
+    public function add(string $method, string $path, array $controller)
+    {
         $path = $this->normalizePath($path);
         $this->routes[] = [
-            'path' => $path, 
+            'path' => $path,
             'method' => strtoupper($method),
             'controller' => $controller
         ];
     }
-    private function normalizePath(string $path): string 
+    private function normalizePath(string $path): string
     {
-        $path = trim($path,'/');
+        $path = trim($path, '/');
         $path = "/{$path}/";
         $path = preg_replace('#[/]{2,}#', '/', $path);
         return $path;
     }
 
-    function dispatch(string $path,string $method) {
+    function dispatch(string $path, string $method, Container $container = null)
+    {
         $path   = $this->normalizePath($path);
         $method = strtoupper($method);
-        foreach($this->routes as $route){
-            if(!preg_match("#^{$route['path']}$#", $path) || $route['method'] !== $method){
+        foreach ($this->routes as $route) {
+            if (!preg_match("#^{$route['path']}$#", $path) || $route['method'] !== $method) {
                 continue;
             }
-            [$class, $funtion] = $route['controller'];
-            $controllerInstance = new $class();
-            $controllerInstance->{$funtion}();
+            [$class, $function] = $route['controller'];
+            $controllerInstance = $container ? $container->resolve($class) : new $class();
+            $controllerInstance->{$function}();
             return;
         }
     }
-
 }

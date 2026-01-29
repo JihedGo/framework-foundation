@@ -9,11 +9,8 @@ use Framework\TemplateEngine;
 
 class AppController
 {
-    private TemplateEngine $view;
-    public function __construct()
-    {
-        $this->view = new TemplateEngine(Paths::VIEW_PATH);
-    }
+
+    public function __construct(private TemplateEngine $view) {}
     public function index()
     {
         echo "Hello from AppController index method!";
