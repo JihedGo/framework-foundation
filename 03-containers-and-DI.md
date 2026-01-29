@@ -69,3 +69,7 @@ the overall goal is to create an instance of the TemplateEngine class.After doin
 Validating classes
 
 validate the class, which can sound strange.why should we validate ? keep in mind , not all classes are the same what if we have an abstract class ? as we know , abstract classes can't be instantiated , therefore , we shouldn't bother preparing dependencies.
+
+Middleware
+
+a function that can run before or after a controller has been executed.
